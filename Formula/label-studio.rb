@@ -6,14 +6,9 @@ class LabelStudio < Formula
   url "https://files.pythonhosted.org/packages/43/a6/f7befb011650c342108b6a2a28a65c2992de8ffdbe71e489f1a6192a76dd/label_studio-1.23.2.tar.gz"
   sha256 "9042672d30e7732f260f4de0ce751135d5da1c1e3ea67ed90dfd4af2056d6ac8"
   license "Apache-2.0"
+  revision 1
 
-  bottle do
-    root_url "https://github.com/HumanSignal/homebrew-tap/releases/download/label-studio-1.23.2"
-    sha256 arm64_tahoe:   "3d38c5f0ae191498ddcbb8423c6d38e23eef01aec0c52acb6a97acd45061ab8b"
-    sha256 arm64_sequoia: "d9402d89f45f45e9a43f112395bb0868c3f7d37285057828a28c9e4afb84da1c"
-  end
-
-  depends_on "postgresql@14"
+  depends_on "postgresql@17"
   depends_on "python@3.10" # Apple's Pypthon distribution does not include pip
 
   DELETABLE_LOAD_COMMANDS = [:LC_SOURCE_VERSION, :LC_FUNCTION_STARTS, :LC_DATA_IN_CODE].freeze
